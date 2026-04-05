@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadline Intelligence | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <nav class="navbar">
+        <h2>Deadline Intelligence System</h2>
+        <button id="logoutBtn" class="btn danger-btn">Logout</button>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="side-panel">
+            <h3>Add New Task</h3>
+            <form id="addTaskForm">
+                <div class="input-group">
+                    <label>Task Name</label>
+                    <input type="text" id="taskName" required>
+                </div>
+                <div class="input-group">
+                    <label>Deadline</label>
+                    <input type="date" id="taskDeadline" required>
+                </div>
+                <div class="input-group">
+                    <label>Priority</label>
+                    <select id="taskPriority">
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary-btn">Add Task</button>
+            </form>
+            
+            <div id="criticalTaskAlert" class="alert-box mt-20">
+                </div>
+        </div>
+
+        <div class="main-panel">
+            <div class="stats-row">
+                <div class="stat-card">Total: <span id="statTotal">0</span></div>
+                <div class="stat-card success">Completed: <span id="statCompleted">0</span></div>
+                <div class="stat-card warning">Upcoming: <span id="statUpcoming">0</span></div>
+                <div class="stat-card danger">Missed: <span id="statMissed">0</span></div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="searchInput" placeholder="Search task name...">
+                <button id="searchBtn" class="btn secondary-btn">Search</button>
+                <button id="sortPriorityBtn" class="btn secondary-btn">Sort by Priority</button>
+                <button id="sortDeadlineBtn" class="btn secondary-btn">Sort by Deadline</button>
+            </div>
+
+            <table class="task-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Task Name</th>
+                        <th>Deadline</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="taskTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+    <script src="algorithms.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
